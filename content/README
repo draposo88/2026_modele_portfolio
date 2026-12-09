@@ -1,1 +1,6 @@
 
+# Projet – Évolution de la surface des glaciers du Valais (2010–2023)
+
+## Présentation du README
+
+Ce README présente les différentes étapes de réalisation du projet, depuis la préparation des données géographiques dans QGIS jusqu'à leur analyse et leur modélisation avec Python. Il décrit les traitements effectués, les données utilisées et les résultats produits afin de permettre de comprendre et de reproduire la démarche suivie.
