@@ -4,3 +4,145 @@
 ## Présentation du README
 
 Ce README présente les différentes étapes de réalisation du projet, depuis la préparation des données géographiques dans QGIS jusqu'à leur analyse et leur modélisation avec Python. Il décrit les traitements effectués, les données utilisées et les résultats produits afin de permettre de comprendre et de reproduire la démarche suivie.
+
+Présentation des étapes dans QGIS
+Cette partie décrit les traitements réalisés dans QGIS pour extraire les données du canton du Valais, préparer les variables topographiques et comparer les surfaces glaciaires entre 2010 et 2023.
+Données sources
+Les traitements reposent sur quatre jeux de données géographiques :
+
+1. Inventaire glaciaire 2010 : contours et superficies des glaciers valaisans, Swiss Glacier Inventory 2010 (SGI2010), GLAMOS / Université de Fribourg, vecteur (polygones), https://doi.glamos.ch/data/inventory/inventory_sgi2010_r2010.zip, 03.11.2026 , système de coordonnées à vérifier dans les métadonnées mais utilisable en CH1903+ / LV95 (EPSG:2056), échelle non applicable, variable d'entrée et référence pour le calcul de la superficie initiale (2010).
+
+2. Inventaire glaciaire 2023 : contours et superficies des glaciers valaisans, Swiss Glacier Inventory 2023 (SGI2023, version 2026), GLAMOS / ETH Zurich / Universités de Fribourg et Zurich, vecteur (polygones), https://doi.glamos.ch/data/inventory/inventory_sgi2023_r2026.zip, d03.11.2026, système de coordonnées à vérifier dans les métadonnées mais utilisable en CH1903+ / LV95 (EPSG:2056), échelle non applicable, variable d'entrée pour le calcul de la superficie finale (2023) et de la perte relative de surface.
+
+3. Modèle numérique de terrain : altitude des zones glaciaires, swissALTI3D, swisstopo, raster (GeoTIFF), https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissalti3d, 03.11.2026, CH1903+ / LV95 (EPSG:2056), résolution de 10 m, variable d'entrée pour l'extraction de l'altitude moyenne et le calcul des rasters de pente et d'exposition, utilisées comme variables explicatives dans l'analyse.
+
+4. Limites administratives : contour du canton du Valais, swissBOUNDARIES3D – couche des cantons, swisstopo, vecteur (polygone), https://ogd.swisstopo.admin.ch/ch.swisstopo.swissboundaries3d?lang=fr, 03.11.2026, CH1903+ / LV95 (EPSG:2056), échelle non applicable, variable d'entrée pour la sélection spatiale des glaciers et habillage cartographique.
+
+### Étapes de géotraitement dans QGIS
+
+Le modeleur QGIS permet de préparer les données géographiques, d'extraire les caractéristiques topographiques des glaciers et de calculer leur évolution de surface entre 2010 et 2023.
+
+#### 1. Extraction du canton du Valais
+
+- **Couche d'entrée :** `swissBOUNDARIES3D`
+- **Opération :** extraction de l'entité correspondant au canton du Valais à l'aide de l'expression `"name" = 'Valais'`.
+- **Couche de sortie :** `results_limites_VS`
+
+Cette couche définit les limites géographiques de la zone d'étude.
+
+#### 2. Découpage des inventaires glaciaires
+
+- **Couches d'entrée :**
+  - `SGI_2010`
+  - `SGI_2023`
+  - `results_limites_VS`
+- **Opération :** découpage des deux inventaires glaciaires à l'aide des limites du canton du Valais.
+- **Couches de sortie :**
+  - `results_Glacier_2010_VS`
+  - `results_Glaciers_2023_VS`
+
+Les deux inventaires sont ainsi limités à la zone d'étude.
+
+#### 3. Découpage du modèle numérique de terrain
+
+- **Couches d'entrée :**
+  - `swissALTI3D`
+  - `results_limites_VS`
+- **Opération :** découpage du raster swissALTI3D selon les limites du canton du Valais.
+- **Couche de sortie :** `temp_MNT_VS`
+
+Le modèle numérique de terrain est préparé pour les calculs topographiques suivants.
+
+#### 4. Calcul de l'altitude moyenne des glaciers
+
+- **Couches d'entrée :**
+  - `results_Glacier_2010_VS`
+  - `temp_MNT_VS`
+- **Opération :** calcul de la statistique zonale de moyenne (bande 1 du raster) pour chaque polygone glaciaire.
+- **Couche de sortie :** `temp_GlacierVS_2010_altitude`
+
+La valeur obtenue est enregistrée dans le champ `alt_mean`.
+
+#### 5. Calcul de la pente du terrain
+
+- **Couche d'entrée :** `temp_MNT_VS`
+- **Opération :** calcul de la pente à partir du modèle numérique de terrain avec l'outil GDAL. Le résultat est exprimé en degrés.
+- **Couche de sortie :** `results_MNT_VS_pente`
+
+Cette couche raster représente la pente du terrain dans la zone d'étude.
+
+#### 6. Regroupement des entités glaciaires
+
+- **Couche d'entrée :** `temp_GlacierVS_2010_altitude`
+- **Opération :** regroupement des entités selon le champ `Parent1973`, afin de réunir les fragments appartenant à un même glacier historique. Les attributs sont agrégés comme suit :
+  - `SGI` : première valeur ;
+  - `Shape_Area` : somme des surfaces ;
+  - `Parent1973` : première valeur ;
+  - `alt_mean` : médiane.
+- **Couche de sortie :** `temp_GlacierVS_2010_agg`
+
+Cette étape permet de travailler à l'échelle des glaciers regroupés plutôt qu'à celle de chaque fragment.
+
+#### 7. Calcul de la pente moyenne des glaciers
+
+- **Couches d'entrée :**
+  - `temp_GlacierVS_2010_agg`
+  - `results_MNT_VS_pente`
+- **Opération :** calcul de la moyenne zonale de la pente pour chaque glacier.
+- **Couche de sortie :** `temp_glaciers_2010_pente`
+
+La valeur obtenue est enregistrée dans le champ `pente_mean`.
+
+#### 8. Calcul de l'exposition du terrain
+
+- **Couche d'entrée :** `temp_MNT_VS`
+- **Opération :** calcul de l'exposition (aspect) à partir du modèle numérique de terrain avec l'outil GDAL.
+- **Couche de sortie :** `temp_MNT_VS_Aspect`
+
+Le raster obtenu indique l'orientation des versants en degrés.
+
+#### 9. Calcul de l'exposition moyenne des glaciers
+
+- **Couches d'entrée :**
+  - `temp_glaciers_2010_pente`
+  - `temp_MNT_VS_Aspect`
+- **Opération :** calcul de la moyenne zonale de l'exposition pour chaque glacier.
+- **Couche de sortie :** `temp_glaciers_2010_aspect`
+
+La valeur obtenue est enregistrée dans le champ `aspect_mean`.
+
+#### 10. Jointure des inventaires glaciaires
+
+- **Couches d'entrée :**
+  - `temp_glaciers_2010_aspect`
+  - `results_Glaciers_2023_VS`
+- **Opération :** jointure des attributs des deux inventaires à partir des identifiants `SGI` (2010) et `sgi-id` (2023). Les entités sans correspondance ne sont pas automatiquement supprimées par le traitement.
+- **Couche de sortie :** `temp_comparaison_glaciers`
+
+Cette étape permet de réunir les caractéristiques topographiques de 2010 et les surfaces glaciaires de 2023 dans une même couche.
+
+#### 11. Calcul de la perte de surface
+
+- **Couche d'entrée :** `temp_comparaison_glaciers`
+- **Opération :** création du champ `perte_pct`, calculé à partir de la surface de 2010 (`Shape_Area`, convertie en km²) et de la surface de 2023 (`area_km2`).
+
+Formule utilisée :
+
+\[
+perte\_pct = \frac{S_{2010}-S_{2023}}{S_{2010}}\times 100
+\]
+
+- **Couche de sortie :** `input_glaciers_regression`
+
+Une valeur positive indique une perte de surface, une valeur négative une augmentation de surface.
+
+#### 12. Vérification des correspondances entre inventaires
+
+Les correspondances entre les deux inventaires ont été contrôlées au cas par cas afin de distinguer les évolutions glaciaires réelles des problèmes liés aux données sources.
+
+- Lorsqu'un glacier présent en 2010 n'apparaît plus dans l'inventaire 2023, son absence correspond à une disparition complète du glacier et doit être interprétée comme telle.
+- En revanche, lorsqu'une absence de correspondance provient d'un problème d'identification ou d'appariement entre les deux sources, l'entité concernée n'est pas retenue pour l'analyse.
+- Les cas ambigus ont donc été examinés individuellement avant la constitution du jeu de données final.
+
+Cette vérification permet de limiter les erreurs d'interprétation de l'évolution des surfaces glaciaires.
+
