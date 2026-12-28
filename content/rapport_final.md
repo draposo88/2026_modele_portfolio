@@ -101,7 +101,7 @@ Les données sources ainsi que les résultats intermédiaires et finaux sont reg
 
 Le projet complet, incluant les données, le notebook et la documentation associée, est mis à disposition au format téléchargeable afin de permettre sa consultation et la reproduction des traitements.
 
-**Lien de téléchargement du projet** : [à compléter]
+**Lien de téléchargement du projet** : (https://unils-my.sharepoint.com/:u:/r/personal/dany_raposo_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fdany%5Fraposo%5Funil%5Fch%2FDocuments%2Fprojet%5Fg%C3%A9oinf%2Fraposo%5Fdany%5Fprojet%2Ezip&parent=%2Fpersonal%2Fdany%5Fraposo%5Funil%5Fch%2FDocuments%2Fprojet%5Fg%C3%A9oinf&share=cQqYRztLYRqTR7ffEQwdRrnDEgUDy%2DxsYH2YZCtOdUk1rTAbGQ)
 
 Chaque couche géographique est accompagnée de ses informations descriptives : source, système de coordonnées, licence, rôle dans l'analyse et traitements appliqués. Cette organisation vise à faciliter la réutilisation des données conformément aux principes FAIR (facilité de recherche, accessibilité, interopérabilité et réutilisation).
 
