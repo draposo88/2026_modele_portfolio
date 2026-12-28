@@ -45,6 +45,7 @@ Les traitements reposent sur quatre jeux de données géographiques.
 - Résolution : 10 m
 - Licence : Open Government Data (OGD) - utilisation libre, mention de la source obligatoire
 - Rôle dans le projet : variable d'entrée pour l'extraction de l'altitude moyenne et le calcul des rasters de pente et d'exposition, utilisées comme variables explicatives dans l'analyse
+- Cette couche ne fait pas partie du dossiers rendu puisqu'elle est trop volumineuse!!!
 
 **4. Limites administratives**
 - Nom : swissBOUNDARIES3D – couche des cantons
