@@ -105,6 +105,15 @@ Le projet complet, incluant les données, le notebook et la documentation associ
 
 Chaque couche géographique est accompagnée de ses informations descriptives : source, système de coordonnées, licence, rôle dans l'analyse et traitements appliqués. Cette organisation vise à faciliter la réutilisation des données conformément aux principes FAIR (facilité de recherche, accessibilité, interopérabilité et réutilisation).
 
+
+---
+
+# Avant de publier
+
+- Collez ce bloc à la toute fin de votre fichier `content/rapport_final.md`.
+- Vérifiez que les trois noms de fichiers (`Chaîne_géotraitement.png`, `Carte1.png`, `Carte2.png`) correspondent exactement, caractère pour caractère, aux fichiers réellement présents dans votre dossier `content/` sur GitHub - en particulier l'accent sur "Chaîne" et l'extension.
+- Si une image ne s'affiche pas une fois le site reconstruit, le plus probable est une différence d'extension ou de casse entre le nom réel du fichier et celui écrit dans le Markdown.
+
 ## Annexes
 
 Annexe 1. Schéma de la chaîne de prétraitement des données géospatiales (QGIS).
