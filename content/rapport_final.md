@@ -109,15 +109,16 @@ Chaque couche géographique est accompagnée de ses informations descriptives : 
 ## Annexes
 
 Annexe 1. Schéma de la chaîne de prétraitement des données géospatiales (QGIS).
+### Chaîne de géotraitement
 
-![Carte 1 : Localisation des glaciers](IMG/Carte1.pdf)
+![Chaîne de géotraitement](IMG/Chaine_géotraitement.pdf)
+
 Annexe 2 - Carte Valais
 Répartition des pertes relatives de surface des glaciers [Valais], entre 2010 et 2023. Sources : SGI2010, SGI2023 (GLAMOS), swissBOUNDARIES3D (swisstopo). SCR : CH1903+ / LV95 (EPSG :2056). Auteur : [Raposo Dany]. Date : [27.12.2026].
 
-<img width="1387" height="979" alt="image" src="https://github.com/user-attachments/assets/d92896ff-c383-4964-b4bb-eddca800348b" />
+![Carte 1 : Localisation des glaciers](IMG/Carte1.pdf)
 
 Annexe 3 - Carte Région Aletsch
 Répartition des pertes relatives de surface des glaciers [Aletsch], entre 2010 et 2023. Sources : SGI2010, SGI2023 (GLAMOS), swissBOUNDARIES3D (swisstopo). SCR : CH1903+ / LV95 (EPSG :2056). Auteur : [Raposo Dany]. Date : [27.12.2026].
 
-<img width="1385" height="975" alt="image" src="https://github.com/user-attachments/assets/0d3405d9-6af7-4c61-906b-bdc281460e55" />
-
+![Carte 2 : Localisation des glaciers](IMG/Carte2.pdf)
