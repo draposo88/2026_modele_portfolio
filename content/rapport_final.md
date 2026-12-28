@@ -111,7 +111,7 @@ Chaque couche géographique est accompagnée de ses informations descriptives : 
 Annexe 1. Schéma de la chaîne de prétraitement des données géospatiales (QGIS).
 ### Chaîne de géotraitement
 
-![Chaîne de géotraitement](IMG/Chaine_geotraitement.png)
+![Chaîne de géotraitement](img/Chaine_geotraitement.png)
 
 Annexe 2 - Carte Valais
 Répartition des pertes relatives de surface des glaciers [Valais], entre 2010 et 2023. Sources : SGI2010, SGI2023 (GLAMOS), swissBOUNDARIES3D (swisstopo). SCR : CH1903+ / LV95 (EPSG :2056). Auteur : [Raposo Dany]. Date : [27.12.2026].
